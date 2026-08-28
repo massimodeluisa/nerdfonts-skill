@@ -11,7 +11,7 @@ jobs:
       CARGO_TERM_COLOR: always
       DISABLE_TELEMETRY: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -26,7 +26,7 @@ jobs:
         run: cargo test --manifest-path tools/nfskill/Cargo.toml
       - name: Validate skill files
         run: cargo run --release --manifest-path tools/nfskill/Cargo.toml -- validate
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Discover the skill with the skills CLI

@@ -9,6 +9,10 @@ All notable changes to this project are documented here. The format follows [Kee
 - Added the social preview image, its HTML source and the Nerd Fonts logo under assets/.
 - Added THIRD-PARTY-NOTICES.md with the Nerd Fonts MIT notice and the icon set licenses.
 
+### Changed
+
+- Bumped actions/checkout and actions/setup-node to v7 in the validation workflow.
+
 ## [1.0.0] - 2026-08-28
 
 ### Added
