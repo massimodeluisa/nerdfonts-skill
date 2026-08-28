@@ -1,0 +1,14 @@
+{
+  "name": "nerd-fonts",
+  "version": "1.0.0",
+  "description": "Agent skill for Nerd Fonts: use Nerd Fonts glyphs for any icon, pick and install patched fonts, look up icons via nerdfonts.com cheat-sheet and font-downloads.",
+  "author": {
+    "name": "Massimo De Luisa",
+    "email": "massimodeluisa@me.com",
+    "url": "https://massimo.deluisa.bio"
+  },
+  "homepage": "https://github.com/massimodeluisa/nerdfonts-skill",
+  "repository": "https://github.com/massimodeluisa/nerdfonts-skill",
+  "license": "MIT",
+  "keywords": ["nerd-fonts", "icons", "glyphs", "fonts", "terminal", "powerline", "starship", "claude-code", "agent-skills"]
+}
