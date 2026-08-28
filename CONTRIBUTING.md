@@ -8,7 +8,7 @@ Thanks for improving the `nerd-fonts` skill.
 
 1. Read CONVENTIONS.md.
 2. Branch from an up-to-date `main`: `fix/...`, `feat/...`, `docs/...`, `data/...`.
-3. Confirm the toolchain: Python 3, Node 22 (`npx`), `claude` CLI (optional, for `claude plugin validate`).
+3. Confirm the toolchain: Rust stable (`cargo`), Node 22 (`npx`), `claude` CLI (optional, for `claude plugin validate`).
 
 ## What to contribute
 
@@ -22,7 +22,7 @@ Thanks for improving the `nerd-fonts` skill.
 ## Data refresh for a new Nerd Fonts release
 
 1. Regenerate `skills/nerd-fonts/data/glyphs.tsv` with the command in `skills/nerd-fonts/data/README.md`; update the release tag there.
-2. Recompute `references/glyph-sets.md` counts and ranges with its documented snippet.
+2. Recompute `references/glyph-sets.md` counts and ranges with `cargo run --manifest-path tools/nfskill/Cargo.toml -- sets`.
 3. Refresh `references/fonts.md` from the release assets, the upstream README table, `brew search --cask nerd-font`, and the Scoop bucket.
 4. Update `nerd-fonts-release` in the `SKILL.md` frontmatter and every provenance header.
 5. Bump the version in `.claude-plugin/plugin.json` and `SKILL.md`; add a `CHANGELOG.md` line.
@@ -30,7 +30,7 @@ Thanks for improving the `nerd-fonts` skill.
 ## Verify
 
 ```bash
-python3 .github/scripts/validate-skill.py
+cargo run --manifest-path tools/nfskill/Cargo.toml -- validate
 npx -y skills@latest add . -l
 claude plugin validate .
 ```

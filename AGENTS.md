@@ -29,7 +29,7 @@ Follow **CONVENTIONS.md** for every change. This file is a short checklist only.
 ## Commands
 
 ```bash
-python3 .github/scripts/validate-skill.py
+cargo run --manifest-path tools/nfskill/Cargo.toml -- validate
 npx -y skills@latest add . -l
 claude plugin validate .
 ```

@@ -24,7 +24,7 @@ The skill follows the [Agent Skills specification](https://agentskills.io/specif
 | `description` | One line, 1 to 1024 chars, says what the skill does and when to use it, ends with a `Triggers:` list; never summarises the workflow |
 | Body | Under 500 lines; rules as short `MUST / SHOULD / NEVER` bullets grouped by topic; tables for data; fenced code for runnable commands |
 | References | One level deep: `references/*.md` and `data/*`; linked with relative paths from `SKILL.md` |
-| Executable code | None inside `skills/nerd-fonts/`. Lookup recipes are shell one-liners in the docs |
+| Executable code | None inside `skills/nerd-fonts/`. Repository tooling lives in `tools/nfskill` (Rust); lookup recipes in the docs are `grep`, `awk`, `jq` and `curl` one-liners |
 | Plugin manifests | `.claude-plugin/plugin.json` (name, version, description, author, license, keywords) and `.claude-plugin/marketplace.json` with a single entry `source: "./"` and no `version` field |
 
 ---
@@ -35,7 +35,7 @@ The skill follows the [Agent Skills specification](https://agentskills.io/specif
 - Nothing is written from memory. A fact without a source is a bug.
 - `skills/nerd-fonts/data/glyphs.tsv` is generated, never edited by hand. Regenerate with the command in `skills/nerd-fonts/data/README.md`.
 - Every reference file starts with a provenance header: upstream release, retrieval date, exact source.
-- Every glyph shown in Markdown appears with its `nf-<set>-<name>` and `U+XXXX`; `.github/scripts/validate-skill.py` checks each pair against the TSV.
+- Every glyph shown in Markdown appears with its `nf-<set>-<name>` and `U+XXXX`; `nfskill validate` checks each pair against the TSV.
 - When Nerd Fonts publishes a new release: regenerate the TSV, recompute `references/glyph-sets.md`, refresh `references/fonts.md` from the release assets and README table, update `nerd-fonts-release` in the `SKILL.md` frontmatter, bump the version (section 7), and record it in `CHANGELOG.md`.
 
 ---
@@ -78,12 +78,12 @@ The skill follows the [Agent Skills specification](https://agentskills.io/specif
 Run before every commit that touches the skill:
 
 ```bash
-python3 .github/scripts/validate-skill.py
+cargo run --manifest-path tools/nfskill/Cargo.toml -- validate
 npx -y skills@latest add . -l
 claude plugin validate .
 ```
 
-Expected: the validator prints `OK`, the skills CLI lists exactly one skill (`nerd-fonts`), the plugin validator passes. CI runs the first two on every push.
+Expected: the validator prints `OK`, the skills CLI lists exactly one skill (`nerd-fonts`), the plugin validator passes. CI runs `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test`, the validator, and the skills CLI discovery on every push. Repository tooling is Rust (`tools/nfskill`); no other language is used for scripts.
 
 ---
 
