@@ -21,7 +21,7 @@ The skill follows the [Agent Skills specification](https://agentskills.io/specif
 |------|-------|
 | Skill directory | `skills/nerd-fonts/` (the directory name equals the frontmatter `name`) |
 | `name` | `nerd-fonts`: lowercase letters, digits, single hyphens, 64 chars max |
-| `description` | One line, 1 to 1024 chars, says what the skill does and when to use it, ends with a `Triggers:` list; never summarises the workflow |
+| `description` | One line, 1 to 1024 chars, wrapped in double quotes (it contains `: `), says what the skill does and when to use it, ends with a `Triggers:` list; never summarises the workflow |
 | Body | Under 500 lines; rules as short `MUST / SHOULD / NEVER` bullets grouped by topic; tables for data; fenced code for runnable commands |
 | References | One level deep: `references/*.md` and `data/*`; linked with relative paths from `SKILL.md` |
 | Executable code | None inside `skills/nerd-fonts/`. Repository tooling lives in `tools/nfskill` (Rust); lookup recipes in the docs are `grep`, `awk`, `jq` and `curl` one-liners |
