@@ -128,7 +128,19 @@ fn check_frontmatter_text(text: &str, patterns: &Patterns, errors: &mut Vec<Stri
             if matches!(value, "" | "|" | ">" | ">-" | "|-") {
                 errors.push("SKILL.md: description must be a single non-empty line".to_string());
             }
-            let length = value.chars().count();
+            let quoted = value.len() >= 2 && value.starts_with('"') && value.ends_with('"');
+            if !quoted && value.contains(": ") {
+                errors.push(
+                    "SKILL.md: description contains ': ' and must be wrapped in double quotes"
+                        .to_string(),
+                );
+            }
+            let content = if quoted {
+                &value[1..value.len() - 1]
+            } else {
+                value
+            };
+            let length = content.chars().count();
             if !(1..=1024).contains(&length) {
                 errors.push(format!(
                     "SKILL.md: description is {length} chars, limit 1024"
@@ -363,6 +375,22 @@ mod tests {
         let mut errors = Vec::new();
         let text = "---\nname: nerd-fonts\ndescription: Use Nerd Fonts glyphs.\n---\n# Body\n";
         check_frontmatter_text(text, &Patterns::new(), &mut errors);
+        assert!(errors.is_empty(), "{errors:?}");
+    }
+
+    #[test]
+    fn rejects_unquoted_description_with_colon() {
+        let mut errors = Vec::new();
+        let text =
+            "---\nname: nerd-fonts\ndescription: Use glyphs. Triggers: icon, glyph\n---\n# Body\n";
+        check_frontmatter_text(text, &Patterns::new(), &mut errors);
+        assert!(
+            errors.iter().any(|e| e.contains("double quotes")),
+            "{errors:?}"
+        );
+        errors.clear();
+        let quoted = "---\nname: nerd-fonts\ndescription: \"Use glyphs. Triggers: icon, glyph\"\n---\n# Body\n";
+        check_frontmatter_text(quoted, &Patterns::new(), &mut errors);
         assert!(errors.is_empty(), "{errors:?}");
     }
 }
