@@ -93,7 +93,7 @@ When Nerd Fonts publishes a release: regenerate `data/glyphs.tsv` (command in `s
 
 ## Acknowledgments
 
-[Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) is created by Ryan L McIntyre and its contributors. The glyphs come from Devicons, Font Awesome, Font Awesome Extension, Material Design Icons, Weather Icons, Octicons, Codicons, Font Logos, Pomicons, Powerline Extra Symbols, IEC Power Symbols and Seti-UI, each under its own license. This skill is an independent project and is not affiliated with the Nerd Fonts project. The Nerd Fonts logo used in the social preview is by Ryan L McIntyre, licensed under the SIL Open Font License 1.1.
+[Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) is created by Ryan L McIntyre and its contributors. The glyphs come from Devicons, Font Awesome, Font Awesome Extension, Material Design Icons, Weather Icons, Octicons, Codicons, Font Logos, Pomicons, Powerline Extra Symbols, IEC Power Symbols and Seti-UI, each under its own license. This skill is an independent project and is not affiliated with the Nerd Fonts project. The Nerd Fonts logo used in the social preview is by Ryan L McIntyre, licensed under the SIL Open Font License 1.1. Full notices: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Author
 
