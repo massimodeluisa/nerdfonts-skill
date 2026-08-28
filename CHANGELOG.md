@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- Added the social preview image, its HTML source and the Nerd Fonts logo under assets/.
+
 ## [1.0.0] - 2026-08-28
 
 ### Added
