@@ -14,11 +14,21 @@ Data: Nerd Fonts v3.5.1, retrieved 2026-08-28. Sources: upstream README "Font In
 |-----|-----|
 | Linux (fontconfig) | copy `10-nerd-font-symbols.conf` from `NerdFontsSymbolsOnly.zip` to `~/.config/fontconfig/conf.d/`, run `fc-cache -fv`; it prefers `Symbols Nerd Font` as fallback for `monospace` and every upstream family |
 | kitty | `symbol_map` (below) |
-| WezTerm | `font_with_fallback` (below) |
+| WezTerm | nothing required: the bundled Nerd Font Symbols are in the default fallback list; `font_with_fallback` (below) pins the order |
 | iTerm2 | Settings > Profiles > Text > "Use a different font for non-ASCII text" > `Symbols Nerd Font Mono` |
 | Ghostty | nothing: the Nerd Fonts symbols are bundled |
 | VS Code | put `'Symbols Nerd Font Mono'` after your font in `editor.fontFamily` |
 | Alacritty, GNOME Terminal, Konsole | no setting; the OS fallback applies (fontconfig on Linux, CoreText on macOS) |
+
+## Alignment
+
+Patched fonts place every icon inside the cell. Fallback symbols do not always land on the text line: upstream documents that "scaling and placement of the fallback symbols can be hit or miss". Fixes, in order of preference:
+
+- Use the patched font (`<Family> Nerd Font Mono` when cells must stay strict).
+- kitty: `modify_font baseline 2` (points; `px` and `%` suffixes work; try small positive and negative values).
+- WezTerm: `config.font = wezterm.font_with_fallback({ "Your Text Font", { family = "Symbols Nerd Font Mono", scale = 0.9 } })`.
+
+Check with a line that mixes letters and icons and look at the vertical position: `printf 'abc  󰉋 xyz\n'` (`nf-oct-git_branch` U+F418, `nf-md-folder` U+F024B).
 
 ## kitty (`~/.config/kitty/kitty.conf`)
 
@@ -135,3 +145,12 @@ Self-hosted (production):
 ```
 
 `SymbolsNerdFont-Regular.ttf` and its `LICENSE` come from `NerdFontsSymbolsOnly.zip`; ship both. Decorative icons get `aria-hidden="true"`; icon-only controls get an accessible name.
+
+Alignment: the webfont class already sets `line-height: 1`; add `vertical-align` and tune it against your text font, or center icons in flex containers.
+
+```css
+.nf { line-height: 1; vertical-align: -0.125em; }
+.icon-button { display: inline-flex; align-items: center; gap: 0.5em; }
+```
+
+Check a line that mixes text and icons before shipping.

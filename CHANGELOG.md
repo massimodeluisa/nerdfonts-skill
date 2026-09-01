@@ -4,14 +4,18 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-08-29
+
 ### Added
 
+- Added baseline alignment guidance for web pages and terminal fallback fonts.
 - Added the social preview image, its HTML source and the Nerd Fonts logo under assets/.
 - Added THIRD-PARTY-NOTICES.md with the Nerd Fonts MIT notice and the icon set licenses.
 
 ### Changed
 
 - Bumped actions/checkout and actions/setup-node to v7 in the validation workflow.
+- Noted that WezTerm bundles the Nerd Font Symbols like Ghostty.
 
 ## [1.0.0] - 2026-08-28
 
