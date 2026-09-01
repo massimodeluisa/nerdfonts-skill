@@ -77,12 +77,12 @@ Give me the codepoint and class name for the Devicons rust icon
 ```text
 nerdfonts-skill/
 ├── .claude-plugin/         plugin.json, marketplace.json (the repo is the plugin)
-├── .github/                CI workflow
+├── .github/                CI workflow and weekly upstream watch
 ├── tools/nfskill/          Rust tool: validate, render, icons, snapshot, sets
 ├── skills/nerd-fonts/
 │   ├── SKILL.md            policy, quick reference, install, verify, lookup
 │   ├── data/glyphs.tsv     10,995 glyphs: name, code, char
-│   └── references/         common-icons, glyph-sets, fonts, terminals, font-patcher
+│   └── references/         common-icons, icon-concepts, glyph-sets, fonts, terminals, font-patcher
 ├── AGENTS.md · CONVENTIONS.md · CONTRIBUTING.md · CHANGELOG.md
 └── LICENSE
 ```

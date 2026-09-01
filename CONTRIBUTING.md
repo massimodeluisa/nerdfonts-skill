@@ -23,9 +23,10 @@ Thanks for improving the `nerd-fonts` skill.
 
 1. Regenerate `skills/nerd-fonts/data/glyphs.tsv` with the command in `skills/nerd-fonts/data/README.md`; update the release tag there.
 2. Recompute `references/glyph-sets.md` counts and ranges with `cargo run --manifest-path tools/nfskill/Cargo.toml -- sets`.
-3. Refresh `references/fonts.md` from the release assets, the upstream README table, `brew search --cask nerd-font`, and the Scoop bucket.
-4. Update `nerd-fonts-release` in the `SKILL.md` frontmatter and every provenance header.
-5. Bump the version in `.claude-plugin/plugin.json` and `SKILL.md`; add a `CHANGELOG.md` line.
+3. Update `EXPECTED_ROWS` in `tools/nfskill/src/tsv.rs` if the glyph count changed.
+4. Refresh `references/fonts.md` from the release assets, the upstream README table, `brew search --cask nerd-font`, and the Scoop bucket.
+5. Update `nerd-fonts-release` in the `SKILL.md` frontmatter and every provenance header.
+6. Bump the version in `.claude-plugin/plugin.json` and `SKILL.md`; add a `CHANGELOG.md` line.
 
 ## Verify
 

@@ -120,7 +120,7 @@ The font belongs to the local terminal emulator. Nothing to install on the remot
 |------|--------------------|
 | starship | `starship preset nerd-font-symbols -o ~/.config/starship.toml`; custom modules use the literal glyph, for example `symbol = " "` (`nf-oct-git_branch` U+F418) |
 | powerlevel10k | `p10k configure` asks whether Nerd Font icons render and recommends its bundled `MesloLGS NF` |
-| oh-my-posh | `oh-my-posh font install` downloads a Nerd Font from the release; themes use literal glyphs |
+| oh-my-posh | `oh-my-posh font install meslo` (pick another name from `oh-my-posh font list`); themes use literal glyphs |
 
 ## Web
 

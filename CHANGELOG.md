@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-09-01
+
+### Added
+
+- Added a weekly upstream watch workflow that opens an issue on a new Nerd Fonts release or a Homebrew cask that stops resolving.
+- Added a review checklist with ready commands for emoji, legacy classes, unannotated glyphs, unpatched families and web pages without a font.
+- Added references/icon-concepts.md with 22 concepts across the md, fa, oct, cod and seti sets.
+- Added PowerShell escapes and macOS alternatives to fc-list.
+
+### Changed
+
+- Extended the description triggers with emoji, icon font, file icons and statusline icons.
+- Showed the documented oh-my-posh font install form and added the EXPECTED_ROWS step to the data refresh procedure.
+
 ## [1.0.1] - 2026-08-29
 
 ### Added
