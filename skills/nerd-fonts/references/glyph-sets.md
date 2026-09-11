@@ -50,7 +50,7 @@ awk -F'\t' '$1=="md-folder"' data/glyphs.tsv
 awk -F'\t' '$2=="f408"' data/glyphs.tsv
 ```
 
-Which installed font provides a codepoint (fontconfig systems):
+Which installed font contains a codepoint (fontconfig systems):
 
 ```bash
 fc-list ':charset=f408' family
@@ -66,7 +66,6 @@ fc-list ':charset=f408' family
 | JavaScript, TypeScript | `""` | `"\u{f024b}"` |
 | Vimscript | `""` | `"\U000f024b"` |
 | CSS | `content: "\f408"` | `content: "\f024b"` |
-| Rust | `'\u{f408}'` | `'\u{f024b}'` |
 | Go | `""` | `"\U000f024b"` |
 | Config files (starship, tmux, kitty) | the literal glyph `` | the literal glyph `󰉋` |
 

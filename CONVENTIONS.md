@@ -21,7 +21,7 @@ The skill follows the [Agent Skills specification](https://agentskills.io/specif
 |------|-------|
 | Skill directory | `skills/nerd-fonts/` (the directory name equals the frontmatter `name`) |
 | `name` | `nerd-fonts`: lowercase letters, digits, single hyphens, 64 chars max |
-| `description` | One line, 1 to 1024 chars, wrapped in double quotes (it contains `: `), says what the skill does and when to use it, ends with a `Triggers:` list; never summarises the workflow |
+| `description` | One line, 1 to 1024 chars, wrapped in double quotes (it contains `: `), says what the skill does and when to use it, ends with a `Triggers:` list; never summarizes the workflow |
 | Body | Under 500 lines; rules as short `MUST / SHOULD / NEVER` bullets grouped by topic; tables for data; fenced code for runnable commands |
 | References | One level deep: `references/*.md` and `data/*`; linked with relative paths from `SKILL.md` |
 | Executable code | None inside `skills/nerd-fonts/`. Repository tooling lives in `tools/nfskill` (Rust); lookup recipes in the docs are `grep`, `awk`, `jq` and `curl` one-liners |
@@ -36,7 +36,7 @@ The skill follows the [Agent Skills specification](https://agentskills.io/specif
 - `skills/nerd-fonts/data/glyphs.tsv` is generated, never edited by hand. Regenerate with the command in `skills/nerd-fonts/data/README.md`.
 - Every reference file starts with a provenance header: upstream release, retrieval date, exact source.
 - Every glyph shown in Markdown appears with its `nf-<set>-<name>` and `U+XXXX`; `nfskill validate` checks each pair against the TSV.
-- When Nerd Fonts publishes a new release: regenerate the TSV, recompute `references/glyph-sets.md`, refresh `references/fonts.md` from the release assets and README table, update `nerd-fonts-release` in the `SKILL.md` frontmatter, bump the version (section 7), and record it in `CHANGELOG.md`.
+- When Nerd Fonts publishes a new release: regenerate the TSV, recompute `references/glyph-sets.md`, rebuild `references/common-icons.md` from `data/common-icons.txt`, refresh `references/fonts.md` from the release assets and README table, update `nerd-fonts-release` in the `SKILL.md` frontmatter, bump the version (section 7), and record it in `CHANGELOG.md`.
 
 ---
 
@@ -54,6 +54,7 @@ The skill follows the [Agent Skills specification](https://agentskills.io/specif
 
 - Markdown and data files: `kebab-case.md`, `kebab-case.tsv`.
 - Root policy docs: `UPPERCASE.md` (`README.md`, `AGENTS.md`, `CONVENTIONS.md`, `CONTRIBUTING.md`, `CHANGELOG.md`).
+- Do not keep historical implementation plans or design dumps in this repository.
 
 ---
 

@@ -3,7 +3,7 @@ name = "nfskill"
 version = "1.0.0"
 edition = "2021"
 rust-version = "1.75"
-description = "Repository tooling for the nerd-fonts agent skill: snapshot, validate, render, icons, sets"
+description = "Repo tools for the nerd-fonts skill: snapshot, validate, render, icons, sets"
 license = "MIT"
 publish = false
 

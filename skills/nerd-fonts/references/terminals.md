@@ -14,9 +14,9 @@ Data: Nerd Fonts v3.5.1, retrieved 2026-08-28. Sources: upstream README "Font In
 |-----|-----|
 | Linux (fontconfig) | copy `10-nerd-font-symbols.conf` from `NerdFontsSymbolsOnly.zip` to `~/.config/fontconfig/conf.d/`, run `fc-cache -fv`; it prefers `Symbols Nerd Font` as fallback for `monospace` and every upstream family |
 | kitty | `symbol_map` (below) |
-| WezTerm | nothing required: the bundled Nerd Font Symbols are in the default fallback list; `font_with_fallback` (below) pins the order |
+| WezTerm | already bundled in the default fallback list; `font_with_fallback` (below) pins the order |
 | iTerm2 | Settings > Profiles > Text > "Use a different font for non-ASCII text" > `Symbols Nerd Font Mono` |
-| Ghostty | nothing: the Nerd Fonts symbols are bundled |
+| Ghostty | already bundled |
 | VS Code | put `'Symbols Nerd Font Mono'` after your font in `editor.fontFamily` |
 | Alacritty, GNOME Terminal, Konsole | no setting; the OS fallback applies (fontconfig on Linux, CoreText on macOS) |
 

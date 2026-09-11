@@ -24,7 +24,7 @@ pub fn run(root: &Path, files: &[String]) -> Result<(), Error> {
     Ok(())
 }
 
-/// Replaces placeholders; returns the unknown names if any placeholder cannot be resolved.
+/// Replaces placeholders. Returns unknown names when a placeholder has no match.
 pub fn render_text(text: &str, table: &tsv::Table) -> Result<String, Vec<String>> {
     // Invariant: the pattern is a literal that the unit tests compile.
     let pattern = Regex::new(PLACEHOLDER).expect("literal placeholder pattern");

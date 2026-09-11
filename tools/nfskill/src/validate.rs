@@ -256,7 +256,7 @@ fn check_markdown(
     Ok(())
 }
 
-/// Content checks that need no file system: em dashes, placeholders, glyph names, glyph pairs.
+/// Checks on file text: em dashes, placeholders, glyph names, glyph pairs.
 fn check_text(
     label: &str,
     text: &str,

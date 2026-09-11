@@ -1,6 +1,6 @@
 # Common icons
 
-Data: Nerd Fonts v3.5.1 (`../data/glyphs.tsv`), retrieved 2026-08-28. Source: upstream `glyphnames.json`. These names cover everyday CLI, prompt, editor, git, language, OS, web and status needs; the full set is in [`../data/glyphs.tsv`](../data/glyphs.tsv).
+Data: Nerd Fonts v3.5.1 (`../data/glyphs.tsv`), retrieved 2026-08-28. Source: upstream `glyphnames.json`. A short list for CLI, prompts, editors and status lines. The rest is in [`../data/glyphs.tsv`](../data/glyphs.tsv).
 
 ## Status and feedback
 

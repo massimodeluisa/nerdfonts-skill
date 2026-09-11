@@ -63,7 +63,7 @@ pub fn parse(text: &str) -> (Table, Vec<String>) {
     (table, problems)
 }
 
-/// Loads the bundled snapshot; any structural problem is an error.
+/// Loads the bundled snapshot. Any structural problem is an error.
 pub fn load(root: &Path) -> Result<Table, Error> {
     let path = root.join(RELATIVE_PATH);
     let text = read_text(&path)?;

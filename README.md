@@ -28,9 +28,13 @@
 
 ## What it does
 
-1. **Icons.** Whenever an agent needs an icon (CLI output, TUIs, shell prompts, statuslines, editor and terminal configs, docs, web pages) it uses one of the 10,995 [Nerd Fonts](https://www.nerdfonts.com) glyphs, picked by name from the [cheat sheet](https://www.nerdfonts.com/cheat-sheet) or the bundled snapshot, never an emoji stand-in and never a codepoint from memory.
-2. **Fonts.** It sends users to [font-downloads](https://www.nerdfonts.com/font-downloads) and gives the right package name (`brew`, `scoop`, `choco`, `pacman`), the exact patched family name (`CaskaydiaCove Nerd Font`, not `Cascadia Code`), the right variant (Regular, Mono, Propo) and a verification step.
-3. **Review.** `/nerd-fonts <file>` audits a config or source file and reports emoji used as icons, unverified codepoints, obsolete `nf-mdi-*` classes and wrong family names, each with a concrete fix.
+An agent that needs an icon picks a named [Nerd Fonts](https://www.nerdfonts.com) glyph. Not an emoji, not a codepoint from memory.
+
+It picks from the 10,995 glyphs on the [cheat sheet](https://www.nerdfonts.com/cheat-sheet) or in the bundled snapshot, for CLI output, TUIs, shell prompts, statuslines, editor and terminal configs, docs, and web pages.
+
+For the font, it sends you to [font-downloads](https://www.nerdfonts.com/font-downloads) with the package name (`brew`, `scoop`, `choco`, `pacman`), the patched family (`CaskaydiaCove Nerd Font`, not `Cascadia Code`), the variant (Regular, Mono, Propo), and a check that the glyph actually prints.
+
+`/nerd-fonts <file>` reviews a config or source file and reports emoji used as icons, unverified codepoints, obsolete `nf-mdi-*` classes, and wrong family names, each with a fix.
 
 ## Install
 
@@ -68,9 +72,11 @@ Give me the codepoint and class name for the Devicons rust icon
 
 ## How it works
 
-- Two pages are the source of truth: [font-downloads](https://www.nerdfonts.com/font-downloads) for fonts, the [cheat sheet](https://www.nerdfonts.com/cheat-sheet) for icons.
-- `skills/nerd-fonts/data/glyphs.tsv` bundles the cheat sheet data (`glyphnames.json`, Nerd Fonts v3.5.1) so agents can `grep` names and codepoints offline.
-- The policy is a short list of `MUST / SHOULD / NEVER` rules; a validator checks every glyph name and codepoint in this repository against the snapshot in CI.
+[font-downloads](https://www.nerdfonts.com/font-downloads) is the font page. The [cheat sheet](https://www.nerdfonts.com/cheat-sheet) is the icon page.
+
+`skills/nerd-fonts/data/glyphs.tsv` is the cheat sheet data (`glyphnames.json`, Nerd Fonts v3.5.1), so agents can `grep` names and codepoints offline.
+
+The policy is a short list of `MUST / SHOULD / NEVER` rules. CI runs a validator that checks every glyph name and codepoint in this repository against that snapshot.
 
 ## Repository structure
 
@@ -80,8 +86,9 @@ nerdfonts-skill/
 ├── .github/                CI workflow and weekly upstream watch
 ├── tools/nfskill/          Rust tool: validate, render, icons, snapshot, sets
 ├── skills/nerd-fonts/
-│   ├── SKILL.md            policy, quick reference, install, verify, lookup
-│   ├── data/glyphs.tsv     10,995 glyphs: name, code, char
+│   ├── SKILL.md            policy, lookup, install, verify
+│   ├── data/               glyphs.tsv, common-icons.txt
+│   ├── evals/              five lookup and install scenarios
 │   └── references/         common-icons, icon-concepts, glyph-sets, fonts, terminals, font-patcher
 ├── AGENTS.md · CONVENTIONS.md · CONTRIBUTING.md · CHANGELOG.md
 └── LICENSE
@@ -89,7 +96,15 @@ nerdfonts-skill/
 
 ## Updating the data snapshot
 
-When Nerd Fonts publishes a release: regenerate `data/glyphs.tsv` (command in `skills/nerd-fonts/data/README.md`), recompute `references/glyph-sets.md`, refresh `references/fonts.md`, update the release tag in `SKILL.md`, bump the version, add a changelog line, run `cargo run --manifest-path tools/nfskill/Cargo.toml -- validate`. Details in [CONTRIBUTING.md](CONTRIBUTING.md).
+When Nerd Fonts publishes a release:
+
+1. Regenerate `data/glyphs.tsv` (command in `skills/nerd-fonts/data/README.md`).
+2. Recompute `references/glyph-sets.md`.
+3. Refresh `references/fonts.md`.
+4. Update the release tag in `SKILL.md`, bump the version, add a changelog line.
+5. Run `cargo run --manifest-path tools/nfskill/Cargo.toml -- validate`.
+
+Details in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Acknowledgments
 
@@ -98,11 +113,11 @@ When Nerd Fonts publishes a release: regenerate `data/glyphs.tsv` (command in `s
 ## Author
 
 <p>
-  <a href="https://x.com/massimodeluisa"><img src="https://img.shields.io/badge/X-@massimodeluisa-000000?style=flat-square&logo=x" alt="X" /></a>
+  <a href="https://x.com/massimodeluisa"><img src="https://img.shields.io/badge/@massimodeluisa-000000?style=flat-square&logo=x" alt="X" /></a>
   <a href="https://github.com/massimodeluisa"><img src="https://img.shields.io/badge/GitHub-massimodeluisa-181717?style=flat-square&logo=github" alt="GitHub" /></a>
 </p>
 
-**Massimo De Luisa**: [massimo.deluisa.bio](https://massimo.deluisa.bio)
+Massimo De Luisa: [massimo.deluisa.bio](https://massimo.deluisa.bio)
 
 ## License
 

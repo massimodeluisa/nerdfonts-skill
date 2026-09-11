@@ -10,3 +10,9 @@ cargo run --manifest-path tools/nfskill/Cargo.toml -- snapshot /tmp/glyphnames.j
 ```
 
 Without Rust: `jq -r 'del(.METADATA) | to_entries | sort_by(.key) | .[] | [.key, .value.code, .value.char] | @tsv' /tmp/glyphnames.json` after a `printf 'name\tcode\tchar\n'` header line.
+
+`common-icons.txt` is the grouped name list for `references/common-icons.md`. Rebuild after a TSV refresh or a list edit:
+
+```bash
+cargo run --manifest-path tools/nfskill/Cargo.toml -- icons skills/nerd-fonts/data/common-icons.txt skills/nerd-fonts/references/common-icons.md
+```

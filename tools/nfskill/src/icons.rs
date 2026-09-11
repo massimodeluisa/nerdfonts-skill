@@ -1,4 +1,4 @@
-//! `icons SPEC OUTPUT`: generates `references/common-icons.md` from the spec's appendix A.
+//! `icons LIST OUTPUT`: generates `references/common-icons.md` from a grouped name list.
 
 use std::collections::HashSet;
 use std::path::Path;
@@ -8,24 +8,19 @@ use regex::Regex;
 use crate::{read_text, tsv, write_text, Error};
 
 const GROUP: &str = r"(?m)^(.+?) \((\d+)\):\n(.+?)$";
-const INTRO: &str = "# Common icons\n\nData: Nerd Fonts v3.5.1 (`../data/glyphs.tsv`), retrieved 2026-08-28. Source: upstream `glyphnames.json`. These names cover everyday CLI, prompt, editor, git, language, OS, web and status needs; the full set is in [`../data/glyphs.tsv`](../data/glyphs.tsv).\n";
+const INTRO: &str = "# Common icons\n\nData: Nerd Fonts v3.5.1 (`../data/glyphs.tsv`), retrieved 2026-08-28. Source: upstream `glyphnames.json`. A short list for CLI, prompts, editors and status lines. The rest is in [`../data/glyphs.tsv`](../data/glyphs.tsv).\n";
 
-pub fn run(root: &Path, spec: &Path, output: &Path) -> Result<(), Error> {
+pub fn run(root: &Path, list: &Path, output: &Path) -> Result<(), Error> {
     let table = tsv::load(root)?;
-    let text = read_text(spec)?;
-    let appendix = text
-        .split("## Appendix A")
-        .nth(1)
-        .and_then(|rest| rest.split("## Appendix B").next())
-        .ok_or_else(|| Error::Data("spec: appendix A not found".to_string()))?;
-    let (markdown, rows) = build(appendix, &table)
+    let text = read_text(list)?;
+    let (markdown, rows) = build(&text, &table)
         .map_err(|missing| Error::Data(format!("unknown glyph names {missing:?}")))?;
     write_text(output, &markdown)?;
     println!("rows {rows}");
     Ok(())
 }
 
-/// Builds the Markdown; returns the names missing from the table if any.
+/// Builds the Markdown. Returns names missing from the table.
 pub fn build(appendix: &str, table: &tsv::Table) -> Result<(String, usize), Vec<String>> {
     // Invariant: the pattern is a literal that the unit tests compile.
     let group = Regex::new(GROUP).expect("literal group pattern");

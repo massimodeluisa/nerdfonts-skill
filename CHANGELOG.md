@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- Added evals/evals.json with five lookup, install, and review scenarios.
+- Added data/common-icons.txt as the curated name list for references/common-icons.md.
+
+### Changed
+
+- Tightened public copy and removed a duplicate Rust row in glyph-sets.md.
+- Rewrote the skill description for trigger matching and slimmed SKILL.md so references load on demand.
+
 ## [1.1.0] - 2026-09-01
 
 ### Added

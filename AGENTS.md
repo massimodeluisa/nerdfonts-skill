@@ -6,10 +6,10 @@ Entrypoint for agentic tooling working on this repository.
 
 | Doc | Why |
 |-----|-----|
-| **[CONVENTIONS.md](./CONVENTIONS.md)** | Skill format, data provenance, prose, git, versioning, validation |
-| **[CONTRIBUTING.md](./CONTRIBUTING.md)** | Change workflow and data refresh procedure |
-| **[skills/nerd-fonts/SKILL.md](./skills/nerd-fonts/SKILL.md)** | The skill itself |
-| **[CHANGELOG.md](./CHANGELOG.md)** | Release history |
+| [CONVENTIONS.md](./CONVENTIONS.md) | Skill format, data provenance, prose, git, versioning, validation |
+| [CONTRIBUTING.md](./CONTRIBUTING.md) | Change workflow and data refresh procedure |
+| [skills/nerd-fonts/SKILL.md](./skills/nerd-fonts/SKILL.md) | The skill itself |
+| [CHANGELOG.md](./CHANGELOG.md) | Release history |
 
 Follow **CONVENTIONS.md** for every change. This file is a short checklist only.
 

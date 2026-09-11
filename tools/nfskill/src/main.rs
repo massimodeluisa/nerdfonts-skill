@@ -1,4 +1,4 @@
-//! Repository tooling for the nerd-fonts agent skill.
+//! Repo tools for the nerd-fonts skill.
 //!
 //! Subcommands: `snapshot`, `validate`, `render`, `icons`, `sets`. Run from the repository root.
 
@@ -14,7 +14,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 const USAGE: &str =
-    "usage: nfskill <snapshot GLYPHNAMES_JSON | validate | render FILE... | icons SPEC OUTPUT | sets>";
+    "usage: nfskill <snapshot GLYPHNAMES_JSON | validate | render FILE... | icons LIST OUTPUT | sets>";
 
 /// Errors that stop a subcommand.
 #[derive(Debug)]
@@ -60,7 +60,7 @@ fn main() -> ExitCode {
     }
 }
 
-/// Dispatches a subcommand; `Ok(false)` means validation found problems.
+/// Runs a subcommand. `Ok(false)` means validation found problems.
 fn run(args: &[String]) -> Result<bool, Error> {
     let root = Path::new(".");
     match args.first().map(String::as_str) {
