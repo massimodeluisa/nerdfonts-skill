@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-09-11
+
 ### Added
 
 - Added evals/evals.json with five lookup, install, and review scenarios.
