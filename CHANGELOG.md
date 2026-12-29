@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- Updated the Rust dependencies for the skill tooling.
+
 ## [1.2.0] - 2026-09-11
 
 ### Added
